@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | YouTube to MP3</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Include global header -->
+  <%- include("partials/header", { page: "home" }) %>
+
+  <main>
+    <div class="converter-card">
+      <h1>YouTube to MP3 Converter</h1>
+      <p>Paste any YouTube video link to download as MP3</p>
+
+      <div class="input-group">
+        <input type="text" id="youtube-url" placeholder="Enter YouTube video URL">
+        <button id="convert-btn">Convert</button>
+      </div>
+
+      <p class="note">Only use videos you own or have permission to download.</p>
+      <div id="status"></div>
+    </div>
+  </main>
+
+  <!-- Include global footer -->
+  <%- include("partials/footer") %>
+
+  <script>
+    const convertBtn = document.getElementById("convert-btn");
+    const urlInput = document.getElementById("youtube-url");
+    const statusDiv = document.getElementById("status");
+
+    convertBtn.addEventListener("click", () => {
+      const url = urlInput.value.trim();
+      if (!url) {
+        statusDiv.textContent = "Please enter a YouTube URL!";
+        return;
+      }
+      statusDiv.textContent = "Converting, please wait...";
+
+      fetch("/convert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      })
+      .then(response => response.ok ? response.blob() : Promise.reject("Conversion failed"))
+      .then(blob => {
+        const link = document.createElement("a");
+        link.href = window.URL.createObjectURL(blob);
+        link.download = "audio.mp3";
+        link.click();
+        statusDiv.textContent = "Download started!";
+      })
+      .catch(err => {
+        console.error(err);
+        statusDiv.textContent = "Error: Could not convert the video.";
+      });
+    });
+  </script>
+</body>
+</html>

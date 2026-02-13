@@ -1,0 +1,172 @@
+/* ---------------------- Global Styles ---------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #1B2021; /* main dark background */
+  color: #c9d1d9; /* light gray for text */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------- Navbar / Header ---------------------- */
+header {
+  background-color: #161b22;
+  padding: 15px 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #E18335; /* main accent */
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #c9d1d9;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  background-color: #89BD9E; /* secondary accent */
+  color: #1B2021;
+}
+
+/* ---------------------- Main Content ---------------------- */
+main {
+  flex: 1;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---------------------- Converter Card ---------------------- */
+.converter-card {
+  background-color: #252a2b; /* slightly lighter dark card */
+  padding: 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.converter-card h1 {
+  margin-bottom: 20px;
+  color: #E18335; /* heading accent */
+}
+
+.converter-card p {
+  margin-bottom: 20px;
+  color: #a0a0a0;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background-color: #1B2021;
+  color: #c9d1d9;
+  border: 1px solid #89BD9E; /* subtle outline */
+}
+
+.input-group button {
+  padding: 14px 25px;
+  border-radius: 10px;
+  border: none;
+  background-color: #E18335; /* main accent button */
+  color: #1B2021;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.input-group button:hover {
+  background-color: #c16f2e; /* slightly darker on hover */
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+#status {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  color: #89BD9E; /* secondary accent for status */
+}
+
+/* ---------------------- Footer ---------------------- */
+footer {
+  background-color: #161b22;
+  padding: 20px 30px;
+  text-align: center;
+  color: #6a737d;
+  font-size: 0.9rem;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.7);
+}
+
+/* ---------------------- About / Privacy Pages ---------------------- */
+main h1 {
+  color: #E18335;
+  margin-bottom: 20px;
+}
+
+main p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #c9d1d9;
+}
+
+/* ---------------------- Responsive ---------------------- */
+@media (max-width: 600px) {
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group button {
+    width: 100%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+}

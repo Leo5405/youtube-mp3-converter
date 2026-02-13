@@ -1,0 +1,12 @@
+{
+  "name": "video-to-mp3",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "express": "^4.22.1"
+  }
+}
